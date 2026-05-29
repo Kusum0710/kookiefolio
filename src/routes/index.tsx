@@ -401,7 +401,7 @@ function Portfolio() {
 
 
           {/* Little wins tile */}
-          <div className="reveal glass breathing-glow p-6 md:col-span-2 relative overflow-hidden">
+          <div className="reveal glass breathing-glow p-6 md:col-span-2 md:row-span-2 relative overflow-hidden">
             <div className="absolute -bottom-8 -left-8 w-32 h-32 rounded-full opacity-30 blur-2xl" style={{ background: "var(--mint)" }} />
             <p className="text-xs tracking-[0.25em] uppercase mb-3" style={{ color: "var(--gold)" }}>♡ Little wins</p>
             <ul className="space-y-2 text-sm" style={{ color: "var(--ink-soft)" }}>
