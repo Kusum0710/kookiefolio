@@ -377,42 +377,50 @@ function Portfolio() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
 
-          <div className="reveal relative mb-12">
-            <div className="absolute -left-12 top-2 flex items-center justify-center" style={{ width: 38 }}>
-              <span className="tl-dot" style={{ background: "var(--lavender)", boxShadow: "0 0 0 4px color-mix(in oklab, var(--lavender) 25%, transparent)" }} />
-            </div>
-            <div className="glass p-7">
-              <h3 className="text-xl font-serif mb-4">Education</h3>
-              <div className="grid sm:grid-cols-2 gap-5">
-                {EDUCATION.map((ed) => (
-                  <div key={ed.degree}>
-                    <p className="text-base" style={{ color: "var(--ink)" }}>{ed.degree}</p>
-                    <p className="text-sm" style={{ color: "var(--ink-soft)" }}>{ed.school}</p>
-                    <p className="text-sm mt-1" style={{ color: "var(--gold)" }}>{ed.years} · {ed.note}</p>
-                  </div>
-                ))}
-              </div>
+      {/* BENTO: Education + Little wins */}
+      <section id="bento" className="relative px-6 py-20 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-6 md:grid-rows-2 gap-4 md:gap-5 auto-rows-[minmax(180px,auto)]">
+          {/* Education — large tile */}
+          <div className="reveal glass breathing-glow p-7 md:col-span-4 md:row-span-2 relative overflow-hidden">
+            <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-30 blur-2xl" style={{ background: "var(--lavender)" }} />
+            <p className="text-xs tracking-[0.25em] uppercase mb-2" style={{ color: "var(--gold)" }}>✦ Education</p>
+            <h3 className="text-2xl md:text-3xl font-serif mb-6">Where I learned to think in systems</h3>
+            <div className="grid sm:grid-cols-2 gap-5">
+              {EDUCATION.map((ed) => (
+                <div key={ed.degree} className="relative pl-4 border-l" style={{ borderColor: "color-mix(in oklab, var(--lavender) 40%, transparent)" }}>
+                  <p className="text-base" style={{ color: "var(--ink)" }}>{ed.degree}</p>
+                  <p className="text-sm" style={{ color: "var(--ink-soft)" }}>{ed.school}</p>
+                  <p className="text-sm mt-1" style={{ color: "var(--gold)" }}>{ed.years} · {ed.note}</p>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className="reveal relative">
-            <div className="absolute -left-12 top-2 flex items-center justify-center" style={{ width: 38 }}>
-              <span className="tl-dot" style={{ background: "var(--gold)", boxShadow: "0 0 0 4px color-mix(in oklab, var(--gold) 25%, transparent)" }} />
-            </div>
-            <div className="glass p-7">
-              <h3 className="text-xl font-serif mb-4">Little wins</h3>
-              <ul className="space-y-2" style={{ color: "var(--ink-soft)" }}>
-                {HIGHLIGHTS.map((h) => (
-                  <li key={h} className="pl-5 relative">
-                    <span className="absolute left-0 top-1.5" style={{ color: "var(--mint)" }}>♡</span>{h}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* CGPA stat tile */}
+          <div className="reveal glass p-6 md:col-span-2 flex flex-col justify-between relative overflow-hidden">
+            <p className="text-xs tracking-[0.25em] uppercase" style={{ color: "var(--gold)" }}>BCA · CGPA</p>
+            <p className="font-serif leading-none" style={{ fontSize: "3.75rem", color: "var(--rose)" }}>8.4<span className="text-2xl" style={{ color: "var(--ink-soft)" }}>/10</span></p>
+            <p className="text-sm" style={{ color: "var(--ink-soft)" }}>MAKAUT, 2025</p>
+          </div>
+
+          {/* Little wins tile */}
+          <div className="reveal glass breathing-glow p-6 md:col-span-2 relative overflow-hidden">
+            <div className="absolute -bottom-8 -left-8 w-32 h-32 rounded-full opacity-30 blur-2xl" style={{ background: "var(--mint)" }} />
+            <p className="text-xs tracking-[0.25em] uppercase mb-3" style={{ color: "var(--gold)" }}>♡ Little wins</p>
+            <ul className="space-y-2 text-sm" style={{ color: "var(--ink-soft)" }}>
+              {HIGHLIGHTS.map((h) => (
+                <li key={h} className="pl-5 relative leading-snug">
+                  <span className="absolute left-0 top-1" style={{ color: "var(--mint)" }}>✦</span>{h}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
+
 
       {/* PROJECTS */}
       <section id="projects" className="relative px-6 py-28 max-w-6xl mx-auto">
