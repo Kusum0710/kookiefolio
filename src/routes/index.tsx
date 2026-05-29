@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
 });
 
 const NAME = "Kusum Swarnakar";
-const TAGLINE = "I keep automations alive, forms behaving, and curious ideas shipping.";
+const TAGLINE = "Shipping curious ideas with 🍪";
 
 const SKILLS: Record<string, string[]> = {
   "Programming": ["JavaScript", "Python", "C", "HTML5", "CSS3"],
