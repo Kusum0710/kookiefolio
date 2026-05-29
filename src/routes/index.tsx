@@ -263,7 +263,7 @@ function Portfolio() {
       {/* Nav */}
       <nav ref={navRef} className="fixed top-5 left-1/2 z-50 glass px-5 py-3 flex items-center gap-6 text-sm" style={{ transform: "translate(-50%,0)", transition: "transform .6s cubic-bezier(.34,1.56,.64,1)" }}>
         <a href="#home" className="font-serif text-base tracking-wide" style={{ color: "var(--ink)" }}>
-          <span style={{ color: "var(--rose)" }}>♡</span> kusum
+          <span style={{ color: "var(--rose)" }}>&nbsp;</span> kusum
         </a>
         <div className="hidden md:flex items-center gap-5 relative">
           {NAV.map((n) => (
@@ -301,7 +301,7 @@ function Portfolio() {
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a href="#projects" className="cta wiggle">See my work <span>→</span></a>
-              <a href="#contact" className="text-sm underline underline-offset-4" style={{ color: "var(--ink-soft)" }}>or say hi ♡</a>
+              <a href="#contact" className="text-sm underline underline-offset-4" style={{ color: "var(--ink-soft)" }}>or say hi </a>
             </div>
           </div>
 
@@ -403,7 +403,7 @@ function Portfolio() {
           {/* Little wins tile */}
           <div className="reveal glass breathing-glow p-6 md:col-span-2 md:row-span-2 relative overflow-hidden">
             <div className="absolute -bottom-8 -left-8 w-32 h-32 rounded-full opacity-30 blur-2xl" style={{ background: "var(--mint)" }} />
-            <p className="text-xs tracking-[0.25em] uppercase mb-3" style={{ color: "var(--gold)" }}>♡ Little wins</p>
+            <p className="text-xs tracking-[0.25em] uppercase mb-3" style={{ color: "var(--gold)" }}>&nbsp; Little wins</p>
             <ul className="space-y-2 text-sm" style={{ color: "var(--ink-soft)" }}>
               {HIGHLIGHTS.map((h) => (
                 <li key={h} className="pl-5 relative leading-snug">
@@ -445,7 +445,7 @@ function Portfolio() {
 
       {/* CONTACT */}
       <section id="contact" className="relative px-6 py-28 max-w-4xl mx-auto">
-        <h2 className="heading-underline text-4xl md:text-5xl font-serif mb-6">Say hi ♡</h2>
+        <h2 className="heading-underline text-4xl md:text-5xl font-serif mb-6">Say hi </h2>
         <p className="mb-10 text-lg" style={{ color: "var(--ink-soft)" }}>
           Drop a note about a role, a project, or just a hello — I read every one.
         </p>
@@ -466,7 +466,7 @@ function Portfolio() {
         </div>
 
         <footer className="mt-20 text-center text-xs" style={{ color: "var(--ink-soft)" }}>
-          Handcrafted with ♡, dusty rose and a little aurora · © {new Date().getFullYear()} Kusum Swarnakar
+          Handcrafted with &nbsp;, dusty rose and a little aurora · © {new Date().getFullYear()} Kusum Swarnakar
         </footer>
       </section>
     </div>
