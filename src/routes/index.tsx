@@ -325,10 +325,10 @@ function Portfolio() {
               Hi, I'm <span style={{ color: "var(--ink)" }}>Kusum</span> — a BCA graduate from Kolkata with a soft spot for systems that quietly do their job. I currently work as an Automation Executive, where I look after API-driven workflows, dynamic forms, and the occasional misbehaving pipeline.
             </p>
             <p>
-              My foundation is in <span style={{ color: "var(--rose)" }}>JavaScript, Python and ReactJS</span>, and I'm steadily growing into <span style={{ color: "var(--lavender)" }}>Cloud, DevOps and Cybersecurity</span>. I love the puzzle of debugging — there's something cozy about turning a failed run into a clean green log.
+              My foundation is in <span style={{ color: "var(--rose)" }}>JavaScript and Python</span> and I'm steadily growing into <span style={{ color: "var(--lavender)" }}>Cloud and DevOps</span>.&nbsp;I love the puzzle of debugging, there's something cozy about turning a failed run into a clean green log.
             </p>
             <p>
-              Outside of code, I hold a Diploma in Fine Arts. Maybe that's why I think good engineering and good design feel like the same craft — careful, considered, and quietly delightful.
+              Outside of code, I love to explore new hobbies and new places. Maybe that's why I think good engineering and good design feel like the same craft.
             </p>
           </div>
         </div>
