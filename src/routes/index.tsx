@@ -56,6 +56,13 @@ const PROJECTS = [
     github: "#",
     live: "#",
   },
+  {
+    name: "QR Code Generator",
+    desc: "A simple, snappy QR code generator that turns any text or link into a scannable QR in seconds — built for quick sharing and tiny delights.",
+    tags: ["JavaScript", "HTML5", "CSS3", "QR API"],
+    github: "https://github.com/Kusum0710/Qr-Code-generator",
+    live: "#",
+  },
 ];
 
 const EDUCATION = [
