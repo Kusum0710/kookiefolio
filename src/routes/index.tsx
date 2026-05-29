@@ -283,7 +283,7 @@ function Portfolio() {
         <div className="relative z-10 max-w-6xl w-full">
           <div>
             <p className="text-xs tracking-[0.3em] uppercase mb-5" style={{ color: "var(--gold)" }}>
-              ✦ Portfolio · Kolkata, India
+              ✦ Kolkata, India
             </p>
             <h1 className="text-5xl md:text-7xl leading-[1.05] font-serif">
               {NAME.split("").map((ch, i) => (
