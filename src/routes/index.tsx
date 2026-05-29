@@ -399,12 +399,6 @@ function Portfolio() {
             </div>
           </div>
 
-          {/* CGPA stat tile */}
-          <div className="reveal glass p-6 md:col-span-2 flex flex-col justify-between relative overflow-hidden">
-            <p className="text-xs tracking-[0.25em] uppercase" style={{ color: "var(--gold)" }}>BCA · CGPA</p>
-            <p className="font-serif leading-none" style={{ fontSize: "3.75rem", color: "var(--rose)" }}>8.4<span className="text-2xl" style={{ color: "var(--ink-soft)" }}>/10</span></p>
-            <p className="text-sm" style={{ color: "var(--ink-soft)" }}>MAKAUT, 2025</p>
-          </div>
 
           {/* Little wins tile */}
           <div className="reveal glass breathing-glow p-6 md:col-span-2 relative overflow-hidden">
