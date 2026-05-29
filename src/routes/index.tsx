@@ -305,14 +305,6 @@ function Portfolio() {
             </div>
           </div>
 
-          <div className="flex justify-center md:justify-end">
-            <div className="aurora-frame portrait-pulse" style={{ width: 320, height: 320 }}>
-              <div className="inner portrait-hover" style={{ width: "100%", height: "100%" }}>
-                <img src={portrait} alt="Portrait of Kusum Swarnakar" className="w-full h-full object-cover" />
-                
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
