@@ -263,7 +263,7 @@ function Portfolio() {
       {/* Nav */}
       <nav ref={navRef} className="fixed top-5 left-1/2 z-50 glass px-5 py-3 flex items-center gap-6 text-sm" style={{ transform: "translate(-50%,0)", transition: "transform .6s cubic-bezier(.34,1.56,.64,1)" }}>
         <a href="#home" className="font-serif text-base tracking-wide" style={{ color: "var(--ink)" }}>
-          <span style={{ color: "var(--rose)" }}>♡</span> kusum
+          <span style={{ color: "var(--rose)" }}>&nbsp;</span> kusum
         </a>
         <div className="hidden md:flex items-center gap-5 relative">
           {NAV.map((n) => (
