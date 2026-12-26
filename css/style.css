@@ -1,0 +1,140 @@
+@font-face { font-family: "Pixelify Sans"; src: url("../fonts/pixelify-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Shantell Sans"; src: url("../fonts/shantell-sans.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+
+/* The whole site uses these five colours. Only Kookie gets to be grey. */
+:root {
+  --moon: #F2ECF7;
+  --mist: #D9CBEA;
+  --lilac: #B9A1D6;   /* also Kookie's eyes */
+  --plum: #6F5A86;    /* too dim for text on --night: shapes only */
+  --night: #2C2236;
+  --pixel: "Pixelify Sans", ui-monospace, monospace;
+  --hand: "Shantell Sans", ui-rounded, system-ui, sans-serif;
+  --s: 4px;           /* one room pixel, set by js/room.js */
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100svh; background: var(--night); color: var(--moon); font: 400 1.0625rem/1.55 var(--hand); }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; }
+
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 9; padding: .5rem 1rem; background: var(--moon); color: var(--night); }
+.skip:focus { top: .5rem; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; min-height: 60px; padding: .5rem clamp(1rem, 3vw, 2.5rem); }
+.name { margin-right: auto; font: 500 1.25rem var(--pixel); }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.bar nav a { padding: .4rem 0; text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; text-decoration-style: dashed; text-decoration-color: var(--lilac); }
+.now { padding: .3rem .8rem; border: 2px dashed var(--lilac); background: none; }
+
+/* ---------- the room ---------- */
+body { display: flex; flex-direction: column; }
+main { position: relative; flex: 1; display: flex; flex-direction: column; }
+.room { flex: 1; overflow: clip; padding-top: var(--gap, 0); }
+.stage { position: relative; width: calc(320 * var(--s)); height: calc(180 * var(--s)); margin: 0 auto; }
+/* skirting board and floorboards, running past the edges of the drawing */
+.stage::before { content: ""; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: calc(129 * var(--s)); height: 100vh; border-top: calc(2 * var(--s)) solid var(--lilac);
+  background: repeating-linear-gradient(var(--night) 0 var(--s), var(--plum) 0 calc(12 * var(--s))); }
+#scene { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
+.hello { position: absolute; z-index: 2; pointer-events: none; top: calc(5 * var(--s) + var(--gap, 0px)); left: calc(50% - 146 * var(--s)); width: calc(126 * var(--s)); }
+.hello h1 { margin: 0 0 .35em; font: 500 calc(16 * var(--s))/1 var(--pixel); white-space: nowrap; }
+.hello p { margin: 0 0 .4em; font-size: max(1rem, calc(4.4 * var(--s))); line-height: 1.4; }
+.hello .hint { color: var(--lilac); }
+
+.spot { position: absolute; padding: 0; border: 0; background: none; color: var(--night); }
+.spot::before { content: ""; position: absolute; inset: -4px; border: 2px dashed transparent; }
+.spot::after { content: attr(data-name); position: absolute; left: 50%; top: 100%; z-index: 4; transform: translate(-50%, 6px); padding: .1rem .55rem; background: var(--moon); font: 500 .95rem/1.4 var(--pixel); white-space: nowrap; opacity: 0; pointer-events: none; }
+.spot[data-up]::after { top: auto; bottom: 100%; transform: translate(-50%, -6px); }
+.spot:hover, .spot:focus-visible { z-index: 5; outline: none; }
+.spot:hover::before, .spot:focus-visible::before { border-color: var(--moon); }
+.spot:hover::after, .spot:focus-visible::after { opacity: 1; }
+
+.bubble { position: absolute; z-index: 6; width: max-content; max-width: 15rem; margin: 0; padding: .4rem .8rem; background: var(--moon); color: var(--night); font-size: 1rem; line-height: 1.35; pointer-events: none; transform: translate(-50%, -100%); }
+.bubble::after { content: ""; position: absolute; left: 50%; top: 100%; width: 8px; height: 8px; margin-left: -4px; background: inherit; }
+.thought { background: var(--mist); }
+.thought::after { top: calc(100% + 4px); }
+
+/* ---------- panels: paper with a crochet edge ---------- */
+.panel { width: min(43rem, calc(100vw - 2rem)); max-height: min(85svh, 52rem); margin: auto; padding: 2.6rem clamp(1.25rem, 5vw, 3rem) 2.2rem; border: 0; overflow: auto; overscroll-behavior: contain; color: var(--night);
+  background:
+    radial-gradient(circle at 12px 0, var(--night) 2.5px, transparent 3px) 0 11px / 24px 24px repeat-x,
+    radial-gradient(circle at 12px 0, var(--lilac) 11.5px, transparent 12px) 0 0 / 24px 24px repeat-x,
+    var(--moon); }
+.panel:focus { outline: 0; }
+.panel::backdrop { background: rgb(44 34 54 / .78); }
+.panel h2 { margin: 0 6rem 1rem 0; font: 500 2.25rem/1.1 var(--pixel); }
+.panel h3 { margin: 1.8rem 0 .4rem; font: 500 1.4rem/1.2 var(--pixel); }
+.panel h2 + h3 { margin-top: 0; }
+.panel p { margin: 0 0 .9rem; max-width: 62ch; }
+.panel ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+.panel li { margin-bottom: .5rem; }
+.panel li::marker { color: var(--plum); }
+.panel .when, .panel .made { color: var(--plum); font-weight: 500; }
+.close { position: absolute; right: clamp(1.25rem, 5vw, 3rem); top: 2.6rem; }
+.close, .btn { padding: .35rem .9rem; border: 2px solid var(--night); background: none; }
+.close:hover, .btn:hover { background: var(--night); color: var(--moon); }
+.panel :focus-visible { outline-color: var(--plum); }
+
+.with-portrait { display: grid; grid-template-columns: 200px 1fr; gap: 1.75rem; }
+.with-portrait img { width: 100%; height: auto; }
+.facts { margin: 0; }
+.facts div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .55rem 0; border-bottom: 2px dashed var(--lilac); }
+.facts div:last-child { border: 0; }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; }
+article + article { margin-top: 1.4rem; padding-top: 1.4rem; border-top: 2px dashed var(--lilac); }
+.panel article h3 { margin-top: 0; }
+.links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-weight: 700; }
+.email { font: 500 clamp(1.15rem, 5vw, 1.7rem) var(--pixel); overflow-wrap: anywhere; }
+
+.tapes { display: grid; margin-bottom: 1.4rem; }
+.tape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .8rem .6rem; border: 0; border-bottom: 2px dashed var(--lilac); background: none; text-align: left; }
+.tape b { font: 500 1.25rem var(--pixel); }
+.tape:hover { background: var(--mist); }
+.tape[aria-pressed="true"] { background: var(--night); color: var(--moon); }
+.volume { display: flex; align-items: center; gap: 1rem; }
+.volume input { flex: 1; max-width: 16rem; accent-color: var(--plum); }
+
+.term { color: var(--moon);
+  background:
+    radial-gradient(circle at 12px 0, var(--night) 2.5px, transparent 3px) 0 11px / 24px 24px repeat-x,
+    radial-gradient(circle at 12px 0, var(--lilac) 11.5px, transparent 12px) 0 0 / 24px 24px repeat-x,
+    var(--night);
+  outline: 2px solid var(--plum); }
+.term .close { border-color: var(--lilac); }
+.term .close:hover { background: var(--moon); color: var(--night); }
+.term :focus-visible { outline-color: var(--lilac); }
+.screen { height: min(21rem, 45svh); overflow: auto; font: 400 1rem/1.5 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#out div { min-height: 1.5em; white-space: pre-wrap; overflow-wrap: anywhere; }
+#out .in { color: var(--lilac); }
+#prompt { display: flex; gap: .6rem; color: var(--lilac); }
+#cmd { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: var(--moon); font: inherit; caret-color: var(--lilac); }
+.panel .chips { display: flex; flex-wrap: wrap; gap: .5rem; max-width: none; margin: 1rem 0 0; }
+.chips button { padding: .2rem .8rem; border: 2px dashed var(--plum); background: none; }
+.chips button:hover { border-color: var(--lilac); }
+
+/* ---------- small screens: words on top, then a room you can swipe ---------- */
+@media (max-width: 959px) {
+  .hello { position: static; width: auto; padding: 1rem 1rem 1.2rem; }
+  .hello h1 { font-size: clamp(2.4rem, 12vw, 4rem); }
+  .hello p { max-width: 34rem; font-size: 1.0625rem; }
+  .bar nav { gap: 0 .85rem; font-size: .97rem; }
+  .stage::before { left: 0; right: 0; }
+  .room { display: grid; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-color: var(--lilac) var(--night); }
+}
+@media (max-width: 560px) {
+  .name { flex-basis: 100%; }
+  .with-portrait { grid-template-columns: 1fr; }
+  .with-portrait img { width: 150px; }
+  .facts div { grid-template-columns: 1fr; gap: 0; }
+}
+/* No hover on touch, so the names of things that open stay visible. */
+.swipe { display: none; }
+@media (max-width: 959px) { .swipe { display: inline; } .no-swipe { display: none; } }
+@media (hover: none) {
+  a.spot::after { opacity: 1; }
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kusum Swarnakar, automation and cybersecurity</title>
+  <meta name="description" content="Portfolio of Kusum Swarnakar, an Automation Executive in Kolkata who is studying cybersecurity. Come in, poke things, meet Kookie the cat.">
+  <meta name="theme-color" content="#2C2236">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <noscript><style>
+    dialog.panel { display: block; position: static; margin: 2rem auto; }
+    .room, .close, #terminal, #music { display: none !important; }
+  </style></noscript>
+</head>
+<body>
+  <a class="skip" href="#projects">Skip the cat, show me the projects</a>
+
+  <header class="bar">
+    <span class="name">Kusum Swarnakar</span>
+    <button id="stop-music" class="now" type="button" hidden>Stop the music</button>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#loves">Things I love</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hello">
+      <h1>Hi, I'm Kusum.</h1>
+      <p>I automate boring things for a living, study cybersecurity, and share a room with a cat named Kookie.</p>
+      <p class="hint"><span class="no-swipe">Poke things.</span><span class="swipe">Swipe around and poke things.</span> Almost everything does something.</p>
+    </div>
+
+    <div class="room" id="room" tabindex="-1">
+      <div class="stage" id="stage">
+        <canvas id="scene" width="320" height="180" role="img" aria-label="A pixel-art bedroom at twilight. Kookie, a grey cat with lavender eyes, wanders between a desk, an easel, a shelf and a ball of yarn. Howrah Bridge is outside the window."></canvas>
+
+        <!-- Things that open. Position is x, y, width, height in room pixels (320 x 180). -->
+        <a class="spot" href="#loves"    data-box="13 59 114 20"  data-name="Things I love" data-up></a>
+        <a class="spot" href="#terminal" data-box="46 77 38 25"   data-name="Laptop"></a>
+        <a class="spot" href="#music"    data-box="88 90 15 12"   data-name="Music" data-up></a>
+        <a class="spot" href="#about"    data-box="139 76 36 70"  data-name="About me"></a>
+        <a class="spot" href="#work"     data-box="230 20 25 31"  data-name="Work"></a>
+        <a class="spot" href="#projects" data-box="261 13 50 45"  data-name="Projects" data-up></a>
+        <a class="spot" href="#contact"  data-box="266 65 18 11"  data-name="Contact" data-up></a>
+        <a class="spot" href="#shop"     data-box="268 122 36 24" data-name="My shop"></a>
+
+        <!-- Things that just react. -->
+        <button class="spot" type="button" data-poke="window"   data-box="149 12 76 58"  data-name="Window"></button>
+        <button class="spot" type="button" data-poke="wizard"   data-box="24 80 18 21"   data-name="Wizard plushie"></button>
+        <button class="spot" type="button" data-poke="lipbalm"  data-box="106 91 9 11"   data-name="Lip balm"></button>
+        <button class="spot" type="button" data-poke="capybara" data-box="102 108 15 18" data-name="Capybara keychain"></button>
+        <button class="spot" type="button" data-poke="yarn"     data-box="230 132 28 20" data-name="Yarn"></button>
+        <button class="spot kookie" type="button" data-poke="kookie" data-box="190 146 28 24" data-name="Kookie"></button>
+
+        <p class="bubble thought" id="thought" aria-hidden="true" hidden></p>
+        <p class="bubble" id="says" role="status" hidden></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Panels. Edit your words here. -->
+
+  <dialog class="panel" id="about" aria-labelledby="about-t">
+    <form method="dialog"><button class="close">Close</button></form>
+    <h2 id="about-t">About me</h2>
+    <div class="with-portrait">
+      <img src="images/kusum.webp" width="220" height="222" alt="Cartoon portrait of Kusum: long black hair with a white bow, a green striped top and a big smile">
+      <div>
+        <p>I'm Kusum, from Kolkata. By day I'm an Automation Executive, which means I teach browsers to fill in forms so that people don't have to. The rest of the time I'm studying cybersecurity, which means I now distrust those same forms.</p>
+        <p>Three words my friends would pick: chaotic, connoisseur, curious. I have a lot of interests and they all want attention at the same time. Kookie is the same, but with better balance.</p>
+        <p>I also have a diploma in fine arts, so if a thing works but looks sad, I will notice, and I will have feelings about it.</p>
+      </div>
+    </div>
+    <h3>What I work with</h3>
+    <dl class="facts">
+      <div><dt>Automation</dt><dd>Python, Playwright, XPath and CSS selectors, JSON parsing, validation testing</dd></div>
+      <div><dt>Web</dt><dd>JavaScript, React, HTML, CSS, Tailwind</dd></div>
+      <div><dt>Studying</dt><dd>Cybersecurity, web security</dd></div>
+      <div><dt>Tools</dt><dd>Git, GitHub, VS Code, Figma, Canva</dd></div>
+    </dl>
+    <h3>Education</h3>
+    <p><strong>Bachelor of Computer Applications</strong>, 2022 to 2025<br>Institute of Management Study, MAKAUT. CGPA 8.4</p>
+    <p><strong>Higher Secondary, Science</strong>, 2021<br>Swami Pranabananda Vidyapith, WBCHSE. 81%</p>
+    <h3>Little wins</h3>
+    <ul>
+      <li>Won an inter-college coding competition at iLead Kolkata</li>
+      <li>Grade A in ITOrizon's beginner cybersecurity training</li>
+      <li>Diploma in Fine Arts, first division, Bangiya Sangeet Kala Kendra</li>
+      <li>Won several inter-school quiz and creative competitions</li>
+    </ul>
+  </dialog>
+
+  <dialog class="panel" id="work" aria-labelledby="work-t">
+    <form method="dialog"><button class="close">Close</button></form>
+    <h2 id="work-t">Work</h2>
+    <h3>Automation Executive at Crizac Ltd</h3>
+    <p class="when">Kolkata, October 2025 to present</p>
+    <ul>
+      <li>Built browser automation scripts in Python and Playwright, using XPath and CSS selectors to pull structured data out of complex web pages.</li>
+      <li>Automated the complete student registration workflow on a live university portal by parsing JSON data, removing manual data entry entirely.</li>
+      <li>Configured more than 20 automated workflow definitions, with field validations, conditional logic and dynamic dependencies, so each pipeline met functional and compliance requirements.</li>
+      <li>Designed validation tests for edge cases and monitored every failed case, to find and fix defects before production.</li>
+    </ul>
+    <p>Few things are as cosy as turning a failed run into a clean green log.</p>
+  </dialog>
+
+  <dialog class="panel" id="projects" aria-labelledby="projects-t">
+    <form method="dialog"><button class="close">Close</button></form>
+    <h2 id="projects-t">Projects</h2>
+    <article>
+      <h3>Resonance</h3>
+      <p>A voice journal that listens to how you sound, not what you say. It reads pitch, pauses and energy from your voice, then grows a landscape to match and suggests a breathing exercise. The audio analysis runs in your browser. Team project.</p>
+      <p class="made">React, Vite, Web Audio API</p>
+      <p class="links"><a href="https://resonance-sable-seven.vercel.app" target="_blank" rel="noopener">Try Resonance</a> <a href="https://github.com/Kusum0710/Resonance" target="_blank" rel="noopener">Resonance code</a></p>
+    </article>
+    <article>
+      <h3>Stock Mover</h3>
+      <p>Works out which stock should move between 20 shops and a warehouse each day, checks every move against six hard rules, and gives a merchandiser a list to approve. Built by a team of four.</p>
+      <p class="made">Python, FastAPI, JavaScript</p>
+      <p class="links"><a href="https://github.com/Kusum0710/Stock-Mover" target="_blank" rel="noopener">Stock Mover code</a></p>
+    </article>
+    <article>
+      <h3>Web security scanner</h3>
+      <p>A Python scanner that looks for security problems in websites. I'm building it right now, so it currently finds more bugs in itself.</p>
+      <p class="made">Python. In progress, no public code yet</p>
+    </article>
+  </dialog>
+
+  <dialog class="panel" id="loves" aria-labelledby="loves-t">
+    <form method="dialog"><button class="close">Close</button></form>
+    <h2 id="loves-t">Things I love</h2>
+    <dl class="facts">
+      <div><dt>Music</dt><dd>My collection is very diverse. The shuffle button has never once made sense.</dd></div>
+      <div><dt>Movies</dt><dd>A lot of them. Yes, I have opinions. No, they are not short.</dd></div>
+      <div><dt>Art</dt><dd>I have the diploma and the stained sleeves.</dd></div>
+      <div><dt>Crochet and crafts</dt><dd>It's just loops with a nicer output.</dd></div>
+      <div><dt>Photography</dt><dd>The aesthetic kind. Nobody eats until the light is right.</dd></div>
+      <div><dt>Food</dt><dd>Obviously.</dd></div>
+    </dl>
+    <h3>Currently on my desk</h3>
+    <p>A Harry Potter plushie, my laptop, a lip balm, a capybara keychain and my astral purple earbuds. You can poke all of them.</p>
+  </dialog>
+
+  <dialog class="panel" id="shop" aria-labelledby="shop-t">
+    <form method="dialog"><button class="close">Close</button></form>
+    <h2 id="shop-t">Twilight Relics</h2>
+    <p>My small shop on Instagram. Kookie is head of packaging, which is why there may be paw prints on the box.</p>
+    <p class="links"><a href="https://www.instagram.com/twilight.relics/" target="_blank" rel="noopener">Visit @twilight.relics</a></p>
+  </dialog>
+
+  <dialog class="panel" id="contact" aria-labelledby="contact-t">
+    <form method="dialog"><button class="close">Close</button></form>
+    <h2 id="contact-t">Contact</h2>
+    <p>For a job, a project, or a film recommendation you feel strongly about:</p>
+    <p class="email"><a href="mailto:contactkusum07@gmail.com">contactkusum07@gmail.com</a></p>
+    <p><button type="button" class="btn" id="copy-email">Copy email address</button> <span id="copied" role="status"></span></p>
+    <p class="links"><a href="https://github.com/Kusum0710" target="_blank" rel="noopener">GitHub</a> <a href="https://www.instagram.com/twilight.relics/" target="_blank" rel="noopener">Twilight Relics on Instagram</a></p>
+  </dialog>
+
+  <dialog class="panel" id="music" aria-labelledby="music-t">
+    <form method="dialog"><button class="close">Close</button></form>
+    <h2 id="music-t">Music</h2>
+    <p>Four tapes, four completely different moods. That's about right.</p>
+    <div class="tapes" id="tapes"></div>
+    <label class="volume">Volume <input id="volume" type="range" min="0" max="100" value="50"></label>
+  </dialog>
+
+  <dialog class="panel term" id="terminal" aria-labelledby="terminal-t">
+    <form method="dialog"><button class="close">Close</button></form>
+    <h2 id="terminal-t">Laptop</h2>
+    <div class="screen" id="screen">
+      <div id="out" role="log" aria-live="polite"></div>
+      <form id="prompt">
+        <label for="cmd">kusum@room:~$</label>
+        <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </form>
+    </div>
+    <p class="chips" id="chips" aria-label="Commands to try"></p>
+  </dialog>
+
+  <script src="js/art.js"></script>
+  <script src="js/room.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
