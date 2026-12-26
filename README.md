@@ -13,10 +13,11 @@ It is plain HTML, CSS and JavaScript. There is nothing to install or build: open
 | What Kookie thinks about | `INTERESTS` in `js/room.js` |
 | What objects say when poked | `POKES` in `js/room.js` |
 | Laptop commands | `COMMANDS` in `js/terminal.js` |
+| The Spotify song | `index.html`, in the Music panel |
 | The four tapes | `TAPES` in `js/music.js` |
 | The drawings | `js/art.js` |
 
-The music is generated in the browser, so there are no audio files or song licences to worry about.
+The tapes are generated in the browser, so there are no audio files to host. The song plays through Spotify's own player.
 
 ## Put it online
 
