@@ -10,6 +10,7 @@
     if (wanted.id === "terminal" && matchMedia("(hover: hover)").matches) document.getElementById("cmd").focus();
   }
   panels.forEach((p) => {
+    p.querySelector(".close").addEventListener("click", (e) => { e.preventDefault(); p.close(); });
     p.addEventListener("close", () => {
       if (location.hash === "#" + p.id) history.replaceState(null, "", location.pathname + location.search);
     });

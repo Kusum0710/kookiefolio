@@ -52,8 +52,10 @@
     screen.scrollTop = screen.scrollHeight;
   }
 
-  document.getElementById("prompt").addEventListener("submit", (e) => { e.preventDefault(); run(input.value); input.value = ""; });
+  const enter = (e) => { e.preventDefault(); run(input.value); input.value = ""; };
+  document.getElementById("prompt").addEventListener("submit", enter);
   input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.isComposing) return enter(e);
     if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
     e.preventDefault();
     at = Math.min(history.length, Math.max(0, at + (e.key === "ArrowUp" ? -1 : 1)));
