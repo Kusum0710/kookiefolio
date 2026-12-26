@@ -91,6 +91,7 @@ article + article { margin-top: 1.4rem; padding-top: 1.4rem; border-top: 2px das
 .links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-weight: 700; }
 .email { font: 500 clamp(1.15rem, 5vw, 1.7rem) var(--pixel); overflow-wrap: anywhere; }
 
+.song iframe { display: block; width: 100%; height: 152px; margin-bottom: .8rem; border: 0; border-radius: 12px; }
 .tapes { display: grid; margin-bottom: 1.4rem; }
 .tape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .8rem .6rem; border: 0; border-bottom: 2px dashed var(--lilac); background: none; text-align: left; }
 .tape b { font: 500 1.25rem var(--pixel); }

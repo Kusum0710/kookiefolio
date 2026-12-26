@@ -98,11 +98,39 @@ const Music = (() => {
       const mood = b.querySelector("span");
       mood.textContent = i === current ? "playing, press to stop" : mood.dataset.mood;
     });
-    stopButton.hidden = current < 0;
-    Room.setPlaying(current >= 0);
+    const playing = current >= 0 || spotify;
+    stopButton.hidden = !playing;
+    Room.setPlaying(playing);
   }
 
+  /* The Spotify player. It loads only when the Music panel opens. Spotify doesn't tell the page
+     when it plays, so a click inside the player counts as playing. */
+  const song = document.getElementById("song");
+  let spotify = false;
+  function loadSong() {
+    if (song.firstChild) return;
+    const f = document.createElement("iframe");
+    f.title = "Spotify player"; f.src = song.dataset.src;
+    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    song.append(f);
+  }
+  function stopSong() {
+    if (!spotify) return;
+    spotify = false; song.replaceChildren();
+    if (document.getElementById("music").open) loadSong();
+  }
+  document.addEventListener("securitypolicyviolation", (e) => { // some previews block players: the link still works
+    if (e.blockedURI.includes("spotify")) song.hidden = true;
+  });
+  addEventListener("blur", () => setTimeout(() => {
+    if (document.activeElement !== song.firstChild || spotify) return;
+    stop(); spotify = true; show();
+  }));
+  new MutationObserver(() => { if (document.getElementById("music").open) loadSong(); })
+    .observe(document.getElementById("music"), { attributeFilter: ["open"] });
+
   function play(i = 0) {
+    stopSong();
     if (!ac) start();
     ac.resume();
     halt();
@@ -122,7 +150,8 @@ const Music = (() => {
   }
   function halt() { clearInterval(timer); crackle?.stop(); crackle = null; }
   function stop() {
-    if (current < 0) return;
+    stopSong();
+    if (current < 0) return show();
     halt(); current = -1;
     master.gain.setTargetAtTime(0, ac.currentTime, 0.05);
     show();
