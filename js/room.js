@@ -14,12 +14,12 @@ const Room = (() => {
   const INTERESTS = [
     { x: 64, say: ["one more tab. just one.", "who wrote this bug. oh. me."] },
     { x: 34, say: ["he's a wizard. I'm a cat. equal.", "swish and nap."] },
-    { x: 96, say: ["is this song about me?", "next song. no, go back."] },
-    { x: 126, say: ["the capybara understands me."] },
+    { x: 96, say: ["is this song about me?"] },
+    { x: 126, say: ["This is my Capy who is like me"] },
     { x: 158, say: ["it needs more purple.", "I could paint that. I will paint that."] },
-    { x: 186, say: ["that cloud is a samosa.", "good light. nobody move."] },
-    { x: 246, say: ["I could crochet a hat. for the plant."] },
-    { x: 284, say: ["movie? movie.", "is it snack time or am I sad?"] },
+    { x: 186, say: ["that cloud is a samosa.", "or maybe a chicken"] },
+    { x: 246, say: ["I could crochet a hat... for the plant"] },
+    { x: 284, say: ["let's do something new today", "is it snack time or am I sad?"] },
   ];
 
   const cat = { x: 200, y: FLOOR - 4, pose: "sit", flip: false, frame: 0, blink: false, goal: null, wait: FPS * 4 };
@@ -174,7 +174,7 @@ const Room = (() => {
     window() { raining = !raining; say(raining ? "Kolkata weather, installed." : "Okay, laundry can go back out.", 187, 60); redraw(); },
     wizard() { say(next("wizard", ["Mischief managed. Mostly.", "He failed Potions and still got a franchise.", "10 points to whoever hires Kusum."]), 34, 80); },
     lipbalm() { say(next("lipbalm", ["The seventh one this year. The other six are missing.", "Load-bearing lip balm."]), 111, 91); },
-    capybara() { say(next("capybara", ["Unbothered.", "Still unbothered.", "He has never missed a deadline. He has never had one."]), 109, 107); },
+    capybara() { say(next("capybara", ["Unbothered", "Still unbothered.", "He has never missed a deadline. He has never had one."]), 109, 107); },
   };
 
   document.querySelectorAll(".spot").forEach((el) => {
